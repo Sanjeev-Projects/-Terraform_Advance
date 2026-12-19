@@ -1,0 +1,16 @@
+#!/bin/bash
+set -euo pipefail
+
+dnf install -y httpd
+systemctl enable --now httpd
+
+cat > /var/www/html/index.html <<'HTML'
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8"><title>Terraform Advanced</title></head>
+  <body>
+    <h1>${app_message}</h1>
+    <p>Served by an EC2 instance in a private subnet.</p>
+  </body>
+</html>
+HTML

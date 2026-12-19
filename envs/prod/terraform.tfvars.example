@@ -1,0 +1,29 @@
+project_name = "tf-advanced"
+environment  = "prod"
+
+regions = {
+  primary = {
+    region               = "us-east-1"
+    availability_zones   = ["us-east-1a", "us-east-1b"]
+    vpc_cidr             = "10.20.0.0/16"
+    public_subnet_cidrs  = ["10.20.1.0/24", "10.20.2.0/24"]
+    private_subnet_cidrs = ["10.20.11.0/24", "10.20.12.0/24"]
+  }
+  secondary = {
+    region               = "us-west-2"
+    availability_zones   = ["us-west-2a", "us-west-2b"]
+    vpc_cidr             = "10.40.0.0/16"
+    public_subnet_cidrs  = ["10.40.1.0/24", "10.40.2.0/24"]
+    private_subnet_cidrs = ["10.40.11.0/24", "10.40.12.0/24"]
+  }
+}
+
+instance_type    = "t3.small"
+min_size         = 2
+desired_capacity = 2
+max_size         = 4
+app_message      = "Hello from Terraform Advanced - Production"
+
+# Optional: set both values to enable Route 53 health-checked failover.
+# hosted_zone_id = "Z0123456789ABCDEFGHIJ"
+# domain_name    = "app.example.com"
